@@ -55,6 +55,26 @@ The download page never receives or displays the delete token. Its download
 button links to a server endpoint that creates a fresh download link and
 redirects to it. Direct object URLs do not exist in the HTML.
 
+The page is written for visitors, not operators: it names the file, its size,
+when it expires, and how to download or copy the link. It does not describe the
+storage backend, URL signing, or bucket configuration.
+
+## Views and downloads
+
+Each file page shows a view counter and a download counter.
+
+- A **view** is counted when a live file page is opened. Expired pages and
+  missing files are not counted.
+- A **download** is counted when the server issues a download link, whether the
+  visitor used the page button or `POST /api/v1/files/{id}/download`. Because the
+  browser then fetches the file directly from storage, a download is counted when
+  it starts, not when it finishes.
+
+Counts are atomic increments on the file row, so concurrent visitors cannot lose
+an update. They are per request, so refreshing the page or downloading twice adds
+two. Both values are also in the admin file table and in the public file metadata
+response.
+
 ## Browser storage keys
 
 | Key | Contents | Treat it like |

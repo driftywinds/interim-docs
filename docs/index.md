@@ -83,6 +83,8 @@ rows in SQLite.
 - Private bucket downloads with expiring signed or Worker-proxied URLs.
 - Configurable retention, optionally extended on every download, plus per-file
   limits, per-hash overrides, and total storage caps.
+- Per-file view and download counters shown on the file page and in the admin
+  table.
 - First-run admin setup, file management, and a background janitor.
 
 !!! warning "Public uploads are enabled by default"

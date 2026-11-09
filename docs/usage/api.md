@@ -185,6 +185,8 @@ Completion returns the committed file:
     "expires_at": "2026-01-08T12:01:00Z",
     "expires_in_seconds": 604740,
     "never_expires": false,
+    "views": 0,
+    "downloads": 0,
     "page_url": "https://files.example.com/f/Xy3k…",
     "api_url": "https://files.example.com/api/v1/files/Xy3k…",
     "owner": "user_hash"
@@ -263,7 +265,7 @@ reload.
 | `POST` | `/api/v1/uploads/{id}/complete` | upload token | Assemble/verify and commit the object. |
 | `DELETE` | `/api/v1/uploads/{id}` | upload token | Abort a pending upload and release quota. |
 | `GET` | `/api/v1/files` | bearer | List the caller's active files. |
-| `GET` | `/api/v1/files/{id}` | no | Public metadata. |
+| `GET` | `/api/v1/files/{id}` | no | Public metadata, including `views` and `downloads`. |
 | `POST` | `/api/v1/files/{id}/download` | no | Short-lived download URL. |
 | `DELETE` | `/api/v1/files/{id}` | bearer or token | Delete. |
 | `GET` | `/api/v1/status` | no | Capacity and retention status. |

@@ -90,7 +90,7 @@ cannot introduce.
 | `admin` | The single admin account and its bcrypt hash. |
 | `sessions` | Session token hashes, CSRF tokens, absolute expiry, and last-seen time. |
 | `api_keys` | User hashes (SHA-256), approval state, per-hash limits, and usage counters. |
-| `files` | Live files: object key, size, expiry, delete-token hash, and retention snapshot. |
+| `files` | Live files: object key, size, view and download counters, expiry, delete-token hash, and retention snapshot. |
 | `storage_reservations` | Held bytes per owner until an upload terminal state is reached. |
 | `upload_intents` | Pending, completed, and aborted uploads, including multipart upload IDs and staging holds. |
 | `upload_parts` | Reported multipart part ETags and sizes. |
