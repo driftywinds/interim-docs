@@ -5,7 +5,9 @@ description: How interim's packages, SQLite schema, and upload state machine fit
 # Architecture
 
 interim is a single Go binary: an HTTP server that owns SQLite metadata and
-talks to an S3-compatible bucket. It never proxies file bytes.
+talks to an S3-compatible bucket. It does not proxy browser uploads or
+downloads. When a live file page needs checksums that are not cached, it reads
+the stored object server-side and caches MD5 and SHA-256 in SQLite.
 
 ## Request flow at a glance
 
@@ -20,6 +22,10 @@ GET  /f/{id}/download     fresh signed GET or worker token, then redirect
 
 Everything that survives a restart lives in SQLite. The object store holds only
 file bytes and the staging objects the janitor cleans up.
+
+A live file page with no cached checksums streams the stored object through the
+server to compute MD5 and SHA-256; later page views read the cached values from
+SQLite.
 
 ## Example: one single-PUT upload
 
@@ -52,7 +58,7 @@ already-committed file instead of copying again.
 | `internal/config` | Environment parsing and validation, including unit parsing and placeholder-secret rejection. |
 | `internal/server` | HTTP surface: pages, API, admin, auth, middleware, rate limiting, and the janitor. |
 | `internal/store` | SQLite access and schema migrations. |
-| `internal/objects` | S3 client wrapper: presign, head, copy, list, multipart, delete. |
+| `internal/objects` | S3 client wrapper: presign, head, copy, list, multipart, delete, and server-side reads for checksums. |
 | `internal/download` | HMAC signer for Cloudflare Worker download tokens. |
 | `internal/units` | Size and duration parsing shared by config and templates. |
 | `web/` | Embedded server-rendered templates, static assets, and `openapi.yaml`. |
@@ -90,7 +96,7 @@ cannot introduce.
 | `admin` | The single admin account and its bcrypt hash. |
 | `sessions` | Session token hashes, CSRF tokens, absolute expiry, and last-seen time. |
 | `api_keys` | User hashes (SHA-256), approval state, per-hash limits, and usage counters. |
-| `files` | Live files: object key, size, view and download counters, expiry, delete-token hash, and retention snapshot. |
+| `files` | Live files: object key, size, MD5/SHA-256 checksum cache, view and download counters, expiry, delete-token hash, and retention snapshot. |
 | `storage_reservations` | Held bytes per owner until an upload terminal state is reached. |
 | `upload_intents` | Pending, completed, and aborted uploads, including multipart upload IDs and staging holds. |
 | `upload_parts` | Reported multipart part ETags and sizes. |
