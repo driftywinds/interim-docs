@@ -55,6 +55,10 @@ The download page never receives or displays the delete token. Its download
 button links to a server endpoint that creates a fresh download link and
 redirects to it. Direct object URLs do not exist in the HTML.
 
+The file page and public metadata endpoint share a 120 requests/minute per-IP
+limit. A visitor who hits it receives a 429 page asking them to try again
+shortly. Download-link requests use a separate shared 120 requests/10 minutes
+per-IP budget.
 The page is written for visitors, not operators: it names the file, its size,
 when it expires, and how to download or copy the link. It does not describe the
 storage backend, URL signing, or bucket configuration.
