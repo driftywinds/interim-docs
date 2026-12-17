@@ -46,7 +46,12 @@ CGO_ENABLED=0 go build -trimpath -o bin/interim ./cmd/interim
 cd worker
 npm ci
 node --check src/index.js
+npm test
 ```
+
+`npm test` runs the Node built-in test runner over `test/*.test.js`; it covers
+the Worker's pure token, key, URL, and header helpers. It does not deploy the
+Worker or test a live Cloudflare/B2 path.
 
 Deployment for the Worker is covered in
 [B2 with a Cloudflare Worker](../guides/b2-worker.md).
