@@ -54,6 +54,16 @@ to disable that check. Minting new self-service hashes therefore cannot
 multiply the reservation cap, though a distributed attacker is still a
 WAF/rate-limit concern.
 
+## File checksums
+
+File checksums are cached metadata, not part of quota accounting. When a live
+file page needs hashes that are not cached, interim streams the stored object
+through the server to compute MD5 and SHA-256 and stores them in `files.md5`
+and `files.sha256`. This can add a full-object read (storage egress and page
+latency) on that page view; later views read only SQLite. Files that predate the
+checksum columns are filled in lazily the same way. A failed read does not block
+the download and leaves the hashes empty so the next view retries.
+
 ## Retention
 
 `RETENTION` is read from the environment when the process starts. Each committed

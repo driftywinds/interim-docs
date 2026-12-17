@@ -58,9 +58,11 @@ Docker as the primary deployment target.
 
 ## How it works
 
-interim never proxies file bytes. It reserves capacity, signs a short-lived
-upload URL, verifies the object, and hands out short-lived download URLs. File
-bytes travel directly between the browser and the storage provider.
+interim does not proxy browser uploads or downloads. It reserves capacity,
+signs a short-lived upload URL, verifies the object, and hands out short-lived
+download URLs. File bytes travel directly between the browser and the storage
+provider. When a file page needs checksums that are not cached, interim reads
+the stored object server-side to compute them.
 
 ```text
 browser --POST /api/v1/uploads--> interim   reserve quota, sign staging PUT
@@ -81,6 +83,7 @@ rows in SQLite.
 - Optional S3 multipart uploads with configurable part size and resumable
   browser sessions for large files.
 - Private bucket downloads with expiring signed or Worker-proxied URLs.
+- MD5 and SHA-256 checksums shown on each live file's download page.
 - Configurable retention, optionally extended on every download, plus per-file
   limits, per-hash overrides, and total storage caps.
 - Per-file view and download counters shown on the file page and in the admin
