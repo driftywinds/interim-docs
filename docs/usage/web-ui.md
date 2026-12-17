@@ -59,6 +59,16 @@ The file page and public metadata endpoint share a 120 requests/minute per-IP
 limit. A visitor who hits it receives a 429 page asking them to try again
 shortly. Download-link requests use a separate shared 120 requests/10 minutes
 per-IP budget.
+
+Each live file page shows the file's MD5 and SHA-256 checksums. They are
+computed from the stored object on the first live page view that needs them and
+cached in SQLite; files uploaded before checksums existed are filled in the
+same way. If the stored object cannot be read, the page still offers the
+download and says the hashes are temporarily unavailable.
+
+The expiry tip uses the file's stored retention rule, including the per-file
+snapshot. It reads, for example, “Tip This file is removed automatically 10 days
+after the last download.” Files that never expire omit the tip.
 The page is written for visitors, not operators: it names the file, its size,
 when it expires, and how to download or copy the link. It does not describe the
 storage backend, URL signing, or bucket configuration.
