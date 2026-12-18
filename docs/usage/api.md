@@ -270,6 +270,11 @@ reload.
 | `DELETE` | `/api/v1/files/{id}` | bearer or token | Delete. |
 | `GET` | `/api/v1/status` | no | Capacity and retention status. |
 
+`GET /api/v1/keys/me` returns the caller's effective `max_file_size_bytes` and
+`retention_seconds`; `0` means unlimited for that hash. These fields reflect the
+current instance defaults when the hash inherits limits, while explicit admin
+overrides stay pinned.
+
 ## Errors and rate limits
 
 Rate limits use per-client-IP token buckets with continuous refill. A bucket
