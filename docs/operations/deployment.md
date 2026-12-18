@@ -140,9 +140,9 @@ docker compose up -d
 ```
 
 Restoring an old database against a bucket that kept receiving uploads makes the
-new objects orphans, which the janitor may remove. Restore the matching bucket
-state, or keep `SWEEP_ON_STARTUP=false` and let only the guarded runtime sweep
-run.
+new objects orphans. Restore the matching bucket state, and leave both
+`SWEEP_ORPHANS` and `SWEEP_ON_STARTUP` false until the database and bucket are
+consistent; deep sweeps are opt-in.
 
 ## Example: health check
 
@@ -167,12 +167,11 @@ an external monitor at the status endpoint instead.
 
 ## Object prefix hygiene
 
-- Use a dedicated bucket and `S3_OBJECT_PREFIX`. The janitor treats objects
-  under that prefix as interim-owned and deletes ones with no matching file or
-  live intent.
-- The startup sweep is disabled by default; runtime sweeps still run after a
-  15-minute grace period and refuse to act if the database knows no objects or
-  most listed objects are unknown.
+- Use a dedicated bucket and `S3_OBJECT_PREFIX`. Normal cleanup only touches
+  rows it owns. The deep orphan sweep is disabled by default (`SWEEP_ORPHANS`
+  and `SWEEP_ON_STARTUP` both false); enabling either is an assertion that the
+  prefix is dedicated, and only exact interim-generated `objects/` and
+  `uploads/` shapes are considered.
 - Never share the prefix with another instance, a test environment, or unrelated
   data.
 
