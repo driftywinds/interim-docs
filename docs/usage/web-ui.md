@@ -9,6 +9,9 @@ with XHR for progress, then calls the completion endpoint. Canceling aborts the
 intent. Upload URLs are short-lived, so a slow upload can fail before completion;
 the UI reports that and tells the user to try again.
 
+The home page does not show storage usage, reservations or file counts. It shows
+the retention rule, upload availability and a capacity warning when full.
+
 ## Multipart uploads in the browser
 
 When multipart uploads are enabled and a file exceeds the configured threshold,

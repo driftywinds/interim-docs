@@ -14,8 +14,9 @@ completion and must match the declared size exactly; a mismatch is rejected and
 the staging object is deleted.
 
 Set `MAX_STORAGE=0` (or `MAX_STORAGE=unlimited`) to disable the global cap. The
-per-file limit still applies, the API reports `storage.unlimited: true`, and the
-home page hides the storage panel and capacity warning.
+per-file limit still applies and `/api/v1/status` reports
+`accepting_uploads: true`. Public pages never show usage counts, reservations or
+a storage panel; admins see those on `/admin`.
 
 When a cap is set and committed storage plus reservations reaches `MAX_STORAGE`:
 
@@ -229,23 +230,23 @@ configured part size is a floor, not a promise:
 Keep the effective part size below the provider maximum part size and below any
 proxy body cap (Cloudflare's is about 100 MB per request).
 
-## Checking capacity from the command line
+## Checking upload acceptance from the command line
 
 ```sh
 curl -s "$PUBLIC_BASE_URL/api/v1/status" \
-  | jq '{accepting_uploads, used: .storage.used_bytes, limit: .storage.limit_bytes, retention: .retention_human}'
+  | jq '{accepting_uploads, public_uploads, retention: .retention_human}'
 ```
 
 ```json
 {
   "accepting_uploads": true,
-  "used": 8589934592,
-  "limit": 21474836480,
+  "public_uploads": true,
   "retention": "7 days"
 }
 ```
 
-Admins can see the same numbers, plus active reservations and every file, in
+The public status intentionally omits used/reserved/available bytes, the cap and
+file counts. Admins see those, plus active reservations and every file, in
 `/admin`.
 
 ## Janitor passes

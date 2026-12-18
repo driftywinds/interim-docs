@@ -113,7 +113,7 @@ for the test and vet commands.
 # health of the database and storage connection
 curl -fsS http://localhost:8080/healthz
 
-# capacity, retention, and whether uploads are accepted
+# upload availability, retention, and accepted limits
 curl -s http://localhost:8080/api/v1/status | jq .
 ```
 
@@ -121,15 +121,6 @@ curl -s http://localhost:8080/api/v1/status | jq .
 {
   "accepting_uploads": true,
   "public_uploads": true,
-  "storage": {
-    "files": 3,
-    "used_bytes": 8589934592,
-    "reserved_bytes": 0,
-    "limit_bytes": 21474836480,
-    "available_bytes": 12884901888,
-    "used_percent": 40,
-    "unlimited": false
-  },
   "retention_seconds": 604800,
   "retention_human": "7 days",
   "retention_extend_on_download": false,
@@ -139,8 +130,9 @@ curl -s http://localhost:8080/api/v1/status | jq .
 }
 ```
 
-The home page shows storage usage and the current retention rule. Upload a small
-file through the UI, then download it from the file page.
+The home page shows the current retention rule and upload availability, not
+storage usage; admins see usage counts on `/admin`. Upload a small file through
+the UI, then download it from the file page.
 
 !!! tip "If the upload fails"
 

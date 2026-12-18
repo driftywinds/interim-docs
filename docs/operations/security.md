@@ -124,6 +124,9 @@ anonymous bearer credentials without an account/login system.
 - Access logs hash/remove file and upload IDs, and failed-login logs omit the
   attempted username. `/healthz` only reveals database/storage detail to a
   loopback caller.
+- Public `/api/v1/status` and the home page expose upload acceptance and static
+  limits only. File counts, used/reserved/available bytes, the storage cap and
+  used percentage are admin-only.
 - Responses set a restrictive CSP, `nosniff`, frame denial, and
   `Referrer-Policy: no-referrer`. `connect-src` is narrowed to the configured S3
   origin, or the regional AWS S3 host when `S3_PUBLIC_ENDPOINT` is empty. HSTS
