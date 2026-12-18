@@ -86,7 +86,7 @@ rows in SQLite.
 - MD5 and SHA-256 checksums shown on each live file's download page.
 - Configurable retention, optionally extended on every download, plus per-file
   limits, per-hash overrides, and total storage caps.
-- Per-file view and download counters shown on the file page and in the admin
+- Per-file page-view and link-request counters shown on the file page and in the admin
   table.
 - First-run admin setup, file management, and a background janitor.
 

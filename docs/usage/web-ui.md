@@ -76,21 +76,27 @@ The page is written for visitors, not operators: it names the file, its size,
 when it expires, and how to download or copy the link. It does not describe the
 storage backend, URL signing, or bucket configuration.
 
-## Views and downloads
+## Page views and link requests
 
-Each file page shows a view counter and a download counter.
+Each file page shows a page-view counter and a link-request counter.
 
-- A **view** is counted when a live file page is opened. Expired pages and
-  missing files are not counted.
-- A **download** is counted when the server issues a download link, whether the
-  visitor used the page button or `POST /api/v1/files/{id}/download`. Because the
-  browser then fetches the file directly from storage, a download is counted when
-  it starts, not when it finishes.
+- A **page view** is counted only when a live file page is loaded as a browser
+  navigation (the browser sends `Sec-Fetch-Mode: navigate` and
+  `Sec-Fetch-Dest: document`). Expired/missing pages, crawlers, unfurlers,
+  prefetchers and other non-navigation GETs are not counted.
+- A **link request** is counted whenever the server issues a download link,
+  whether the visitor used the page button or
+  `POST /api/v1/files/{id}/download`. The browser then fetches directly from
+  storage, so this counts issued links, not completed byte transfers.
 
 Counts are atomic increments on the file row, so concurrent visitors cannot lose
-an update. They are per request, so refreshing the page or downloading twice adds
-two. Both values are also in the admin file table and in the public file metadata
-response.
+an update. They are per request, so refreshing the page or requesting links
+again adds more. The admin table labels them **Page views** and **Link
+requests**. File metadata returns `views` and `link_requests`; `downloads` is a
+deprecated alias of `link_requests`.
+
+File pages send `X-Robots-Tag: noindex, nofollow` and the matching meta robots
+tag; `robots.txt` disallows `/f/`.
 
 ## Browser storage keys
 

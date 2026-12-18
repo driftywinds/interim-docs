@@ -10,7 +10,7 @@ requires the one-time `SETUP_TOKEN` (or `DATA_DIR/setup_token`).
 ## What the admin can do
 
 - See storage usage, the hard cap, active reservations, and every file.
-- See each file's view and download counts in the file table.
+- See each file's page views and issued link requests in the file table.
 - Search by filename or ID and paginate.
 - Open files, delete one file, or select and bulk-delete (S3 object first).
 - Generate an approved user hash for someone and show it once.
