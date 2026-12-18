@@ -42,6 +42,12 @@ cap, `POST /api/v1/keys` returns `503 key_capacity_reached`; approving an
 unapproved hash frees a slot. Unapproving an approved hash puts it back in the
 unapproved count, and admin actions are never blocked by the cap.
 
+Revoking a hash blocks new authenticated API requests and makes pending upload
+status, part URL/report and completion requests fail, close and refund the
+intent. Unapproving has the same effect on pending uploads only while public
+uploads are disabled. Abort still works with only the upload token. Files
+already committed remain available.
+
 ## Example: onboarding someone in restricted mode
 
 1. Open `/admin` → **User hashes** → generate a hash. It is approved
