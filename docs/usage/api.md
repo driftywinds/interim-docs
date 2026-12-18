@@ -203,6 +203,7 @@ Completion returns the committed file:
   "retention_seconds": 604800,
   "retention_human": "7 days",
   "retention_extend_on_download": false,
+  "retention_max_lifetime_seconds": 0,
   "max_file_size_bytes": 5368709120,
   "download_url_ttl_seconds": 300,
   "server_time": "2026-01-01T12:00:00Z"
@@ -210,8 +211,9 @@ Completion returns the committed file:
 ```
 
 The public status reports whether uploads are accepted and the static retention
-and size limits. It does not expose file counts, storage usage/reservations,
-capacity caps or percentages; admins see those on `/admin`.
+and size limits, including any active creation-relative sliding-retention
+ceiling (`0` when disabled). It does not expose file counts, storage
+usage/reservations, capacity caps or percentages; admins see those on `/admin`.
 
 ## Multipart mode
 

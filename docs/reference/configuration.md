@@ -126,6 +126,7 @@ validate and reject, such as a placeholder secret, a malformed CIDR, or
 | `MAX_FILES` | no | `100000` | Global committed-file count cap. `0` disables. |
 | `RETENTION` | no | `7d` | File lifetime. Supports `7d`, `30d`, `1.5d`, or Go durations like `12h`. 1h–3650d. Hashes that inherit limits follow changes for new uploads. Existing files keep their original expiry until their next download when sliding retention is enabled. |
 | `RETENTION_EXTEND_ON_DOWNLOAD` | no | `false` | Slide retention from the last download: each download-link request moves the file expiry to `now + RETENTION`. Downloads bypass interim, so the extension is triggered when the link is issued. |
+| `RETENTION_MAX_LIFETIME` | no | unset (30d, or `RETENTION` if larger, when sliding is enabled) | Creation-relative ceiling for sliding retention. Must be `0` or at least `RETENTION`. `0` disables the ceiling; a positive value is ignored when sliding retention is off. Existing expiry is never shortened. |
 | `DOWNLOAD_URL_TTL` | no | `5m` | 30s–1h. Also the worker download token lifetime. |
 
 ## Worker-backed downloads
@@ -212,10 +213,10 @@ User hashes carry two optional overrides, edited in `/admin`:
   A positive value is captured when the upload is committed, so changing the
   hash later does not rewrite existing files.
 
-Hashes created before this feature inherit the current instance defaults. New
-hashes are created with the instance defaults filled in, and the admin can edit
-either value. Self-service hashes created through `POST /api/v1/keys` always
-receive the instance defaults.
+Hashes that inherit (including new self-service hashes and admin-created hashes
+with blank fields) follow later instance changes. Explicit values stay pinned;
+clear a field in `/admin` to return to inheritance. Existing concrete values,
+including hashes created before this feature, remain pinned until cleared.
 
 ## Related pages
 

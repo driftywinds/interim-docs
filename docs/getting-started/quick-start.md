@@ -124,6 +124,7 @@ curl -s http://localhost:8080/api/v1/status | jq .
   "retention_seconds": 604800,
   "retention_human": "7 days",
   "retention_extend_on_download": false,
+  "retention_max_lifetime_seconds": 0,
   "max_file_size_bytes": 5368709120,
   "download_url_ttl_seconds": 300,
   "server_time": "2026-01-01T12:00:00Z"
