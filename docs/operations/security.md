@@ -105,6 +105,13 @@ anonymous bearer credentials without an account/login system.
   budget. Per-intent budgets still apply. A flood can evict least-recently-used
   buckets in a shard, but cannot force a full-map scan or block unrelated
   shards.
+- Authenticated API requests share 120 requests/minute per presented user hash
+  and 300 requests/minute per IP before the user-hash database lookup; invalid
+  hashes count. `api_keys.last_used_at` writes are gated to at most once per 5
+  minutes per key and `sessions.last_seen_at` writes to at most once per 30
+  seconds per session, using bounded in-memory token buckets. Losing that state
+  can cause one extra write, but cannot skip session expiry checks. Idle expiry
+  can take effect up to the 30-second cadence early.
 - When `TRUSTED_CLIENT_IP_HEADER` is set, that header is used only after the
   connecting peer matches `TRUSTED_PROXY_CIDRS`, then the value must parse as an
   IP. This covers reverse proxies that overwrite `X-Forwarded-For` with their own
