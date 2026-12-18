@@ -200,15 +200,6 @@ Completion returns the committed file:
 {
   "accepting_uploads": true,
   "public_uploads": false,
-  "storage": {
-    "files": 412,
-    "used_bytes": 8589934592,
-    "reserved_bytes": 104857600,
-    "limit_bytes": 21474836480,
-    "available_bytes": 12780052480,
-    "used_percent": 40,
-    "unlimited": false
-  },
   "retention_seconds": 604800,
   "retention_human": "7 days",
   "retention_extend_on_download": false,
@@ -217,6 +208,10 @@ Completion returns the committed file:
   "server_time": "2026-01-01T12:00:00Z"
 }
 ```
+
+The public status reports whether uploads are accepted and the static retention
+and size limits. It does not expose file counts, storage usage/reservations,
+capacity caps or percentages; admins see those on `/admin`.
 
 ## Multipart mode
 
@@ -268,7 +263,7 @@ reload.
 | `GET` | `/api/v1/files/{id}` | no | Public metadata, including `views` and `downloads`. |
 | `POST` | `/api/v1/files/{id}/download` | no | Short-lived download URL. |
 | `DELETE` | `/api/v1/files/{id}` | bearer or token | Delete. |
-| `GET` | `/api/v1/status` | no | Capacity and retention status. |
+| `GET` | `/api/v1/status` | no | Upload availability and retention settings. |
 
 `GET /api/v1/keys/me` returns the caller's effective `max_file_size_bytes` and
 `retention_seconds`; `0` means unlimited for that hash. These fields reflect the
