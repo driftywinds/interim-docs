@@ -166,10 +166,13 @@ the public S3 origin or the browser blocks direct uploads.
 
 ## Orphan sweeping
 
-Startup orphan sweeping is opt-in (`SWEEP_ON_STARTUP=false` by default) and
-refuses to run when the database knows no objects under the prefix or when more
-than half of the listed objects are unknown. Use a dedicated bucket and prefix;
-never share them with another instance or application.
+Deep orphan sweeping is opt-in: `SWEEP_ORPHANS=false` and
+`SWEEP_ON_STARTUP=false` by default. Either opt-in asserts a dedicated
+bucket/prefix. Sweeps restrict themselves to exact interim-generated
+`objects/` and `uploads/` key shapes, ignore foreign/legacy shapes, refuse
+when listed known-owned objects are absent or more than half of the listed
+owned keys are unknown, apply a runtime grace, and cap each pass. Never share
+the prefix with another instance or application.
 
 ## Related pages
 

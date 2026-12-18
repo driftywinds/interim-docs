@@ -144,7 +144,8 @@ See [B2 with a Cloudflare Worker](../guides/b2-worker.md) for the deployment.
 
 | Variable | Required | Default | Notes |
 | --- | --- | --- | --- |
-| `SWEEP_ON_STARTUP` | no | `false` | Delete unknown objects under `S3_OBJECT_PREFIX` at startup. Leave false unless the prefix is dedicated to this database. |
+| `SWEEP_ORPHANS` | no | `false` | Enable the every-30-minute deep orphan sweep. Only exact interim-generated `objects/` and `uploads/` key shapes are considered. Set true only when the bucket/prefix is dedicated to this database; foreign or legacy shapes are left untouched. |
+| `SWEEP_ON_STARTUP` | no | `false` | Also run the deep orphan sweep at startup. Setting true is a dedicated-prefix opt-in and enables runtime sweeps too, even when `SWEEP_ORPHANS=false`. Leave false unless the prefix is dedicated to this database. |
 
 ## Example: locked-down private instance
 
