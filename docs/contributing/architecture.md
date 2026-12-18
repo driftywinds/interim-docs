@@ -6,8 +6,9 @@ description: How interim's packages, SQLite schema, and upload state machine fit
 
 interim is a single Go binary: an HTTP server that owns SQLite metadata and
 talks to an S3-compatible bucket. It does not proxy browser uploads or
-downloads. When a live file page needs checksums that are not cached, it reads
-the stored object server-side and caches MD5 and SHA-256 in SQLite.
+downloads. When a live file page needs uncached checksums and the file is at
+most 8 MiB, it attempts a bounded two-second server-side read and then caches
+MD5 and SHA-256 in SQLite; larger files skip the read.
 
 ## Request flow at a glance
 
@@ -23,9 +24,10 @@ GET  /f/{id}/download     fresh signed GET or worker token, then redirect
 Everything that survives a restart lives in SQLite. The object store holds only
 file bytes and the staging objects the janitor cleans up.
 
-A live file page with no cached checksums streams the stored object through the
-server to compute MD5 and SHA-256; later page views read the cached values from
-SQLite.
+A live file page with no cached checksums attempts a two-second server-side
+read only for files at most 8 MiB, computes MD5 and SHA-256, and caches them in
+SQLite; larger files show the page without hashes. Later page views read the
+cached values from SQLite without storage access.
 
 ## Example: one single-PUT upload
 
