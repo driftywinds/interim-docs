@@ -193,6 +193,11 @@ File bytes go directly to S3, so these do not constrain large uploads.
 Completion detaches from the request context and clears the per-response write
 deadline, with a 30-minute background deadline. A proxy can still time out
 before the response arrives; completion is idempotent, so retrying it is safe.
+Each provider `HeadObject`, `ListParts`, `CopyObject` or
+`CompleteMultipartUpload` call inside completion has its own 45-second timeout.
+A timed-out call returns `502 storage_error`, frees the completion slot and
+leaves the intent pending with its upload token and reservation so completion
+can be retried.
 
 ## Static asset caching
 
