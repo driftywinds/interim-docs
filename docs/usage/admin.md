@@ -64,6 +64,11 @@ browser. Password-change attempts have their own per-IP request budget and a
 failure-only cooldown keyed by the admin session. There is intentionally only
 one admin account.
 
+Session activity is persisted at most once every 30 seconds, so idle expiry may
+take effect up to 30 seconds early. User-hash last-used times are refreshed at
+most once every 5 minutes. These timestamps are written through bounded
+in-memory gates; the first observed activity is always persisted.
+
 ## Restricted uploads
 
 When `PUBLIC_UPLOADS_ENABLED=false`, only approved hashes can upload. Hashes
