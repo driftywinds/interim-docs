@@ -14,6 +14,11 @@ require an admin-approved user hash. In that mode `POST /api/v1/keys` is
 disabled, and every existing or self-created hash stays unapproved until an
 admin approves it in `/admin`.
 
+Public user-hash creation is globally capped by `MAX_UNAPPROVED_KEYS` (default
+`1000`; `0` disables it). At the cap, `POST /api/v1/keys` returns
+`503 key_capacity_reached`; admin-created approved hashes do not consume the
+cap, and approving an unapproved hash frees a slot.
+
 | Mode | Create intent | Error |
 | --- | --- | --- |
 | Public uploads | No credential, or any valid hash | — |
