@@ -127,6 +127,9 @@ anonymous bearer credentials without an account/login system.
 - Public `/api/v1/status` and the home page expose upload acceptance and static
   limits only. File counts, used/reserved/available bytes, the storage cap and
   used percentage are admin-only.
+- Self-service user-hash creation is capped globally by `MAX_UNAPPROVED_KEYS`
+  (default `1000`) in addition to per-IP limits; admin-created approved hashes
+  do not consume the cap. The admin user-hash listing is paginated.
 - Responses set a restrictive CSP, `nosniff`, frame denial, and
   `Referrer-Policy: no-referrer`. `connect-src` is narrowed to the configured S3
   origin, or the regional AWS S3 host when `S3_PUBLIC_ENDPOINT` is empty. HSTS
