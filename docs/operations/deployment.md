@@ -220,9 +220,14 @@ than mutable major tags.
 
 ## Worker downloads
 
-Add a Cloudflare rate limit for the Worker download path `/d/*`; tokens are
-bearer credentials until they expire. The Worker has no built-in per-IP limit.
-Download token expiry is clamped to the file's own expiry.
+Add a Cloudflare zone WAF rate-limit rule (Block, default 429) for the Worker
+download path `/d/*` on every custom download hostname in a zone you own;
+tokens are bearer credentials until they expire. On the Workers Free zone plan
+use 10 requests/10 seconds per IP, Block for 10 seconds (one rule); Pro and
+above can use 60 requests/minute per IP, Block for one minute. Rules are
+approximate/per data center and do not apply to `workers.dev` hostnames.
+The Worker has no built-in per-IP limit. Download token expiry is clamped to
+the file's own expiry.
 
 ## Route-specific deployment
 
