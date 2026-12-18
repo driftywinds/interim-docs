@@ -12,7 +12,9 @@ requires the one-time `SETUP_TOKEN` (or `DATA_DIR/setup_token`).
 - See storage usage, the hard cap, active reservations, and every file.
 - See each file's page views and issued link requests in the file table.
 - Search by filename or ID and paginate.
-- Open files, delete one file, or select and bulk-delete (S3 object first).
+- Open files, delete one file, or select up to 200 for bulk deletion; deletion
+  claims the row before storage cleanup, and bulk delete queues claims for the
+  janitor without making storage calls in the request.
 - Generate an approved user hash for someone and show it once.
 - Inspect user-hash prefixes, approval, usage, and last-used time.
 - Set a per-hash file-size limit and retention override.
