@@ -36,6 +36,12 @@ Three credentials exist, and they are not interchangeable:
 - **Delete token**: returned once when the upload intent is created, sent in
   `X-Delete-Token` to delete an anonymous file. Stored only as a SHA-256 hash.
 
+`DELETE /api/v1/files/{id}` first marks the row as deleting, then removes the
+object and row. While claimed, file metadata, page and download-link endpoints
+return `404`; a `204` response means both object and row are gone. If storage
+deletion fails, the endpoint returns `502 storage_error`, the row stays hidden
+and claimed, and the janitor retries it.
+
 ## Upload flow
 
 === "Shell"
