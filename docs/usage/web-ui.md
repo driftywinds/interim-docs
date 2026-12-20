@@ -15,6 +15,9 @@ the retention rule, upload availability and a capacity warning when full.
 The warning clears when the next status check finds space. Other upload errors
 remain visible.
 
+**Cancel** stops queued and active transfers. Files already finalizing continue
+until the server responds.
+
 ## Multipart uploads in the browser
 
 Canceling while the browser checks an interrupted upload prevents it from
