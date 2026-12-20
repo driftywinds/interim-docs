@@ -55,6 +55,9 @@ user hash. It validates the hash with `GET /api/v1/keys/me`, requires
 Invalid, revoked, or unapproved hashes clear the saved value and reopen the
 prompt. The **Forget** button removes it from the browser.
 
+If a temporary error interrupts verification, uploads stay locked. Reload to
+retry with the saved hash.
+
 The hash is never put in a URL or log line. Anyone with access to that browser
 profile can read the stored value, so treat it like a password.
 
