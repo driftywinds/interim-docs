@@ -120,6 +120,10 @@ validate and reject, such as a placeholder secret, a malformed CIDR, or
 
 ## Capacity and retention
 
+Positive sizes must resolve to an exact whole number of bytes up to
+9,223,372,036,854,775,807. For example, `1.5GB` is valid and `1.5B` is rejected.
+Individual settings can have stricter bounds.
+
 | Variable | Required | Default | Notes |
 | --- | --- | --- | --- |
 | `MAX_STORAGE` | no | `20GB` | Hard total cap, binary units. Set to `0` or `unlimited` to disable the global cap. |
