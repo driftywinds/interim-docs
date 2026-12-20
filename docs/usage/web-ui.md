@@ -58,6 +58,9 @@ prompt. The **Forget** button removes it from the browser.
 If a temporary error interrupts verification, uploads stay locked. Reload to
 retry with the saved hash.
 
+You can forget a saved hash while verification is pending. A late response
+cannot unlock uploads again.
+
 The hash is never put in a URL or log line. Anyone with access to that browser
 profile can read the stored value, so treat it like a password.
 
