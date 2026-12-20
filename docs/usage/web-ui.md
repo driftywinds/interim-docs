@@ -21,6 +21,9 @@ until the server responds.
 When you select several files, the uploader lists each empty or oversized file
 and continues with the eligible files.
 
+The file picker includes a limit hint. Screen readers can identify progress,
+Retry and Cancel by filename.
+
 ## Multipart uploads in the browser
 
 Canceling while the browser checks an interrupted upload prevents it from
