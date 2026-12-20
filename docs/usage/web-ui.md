@@ -17,6 +17,9 @@ remain visible.
 
 ## Multipart uploads in the browser
 
+Canceling while the browser checks an interrupted upload prevents it from
+resuming when the check finishes.
+
 When multipart uploads are enabled and a file exceeds the configured threshold,
 the browser uploads parts concurrently, retries failed parts independently, and
 reports each ETag to interim. Failed tasks show a **Retry** button that queries
