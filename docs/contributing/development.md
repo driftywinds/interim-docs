@@ -4,12 +4,12 @@ description: Tests, vet, local runs, direct builds, and documentation previews.
 
 # Development
 
-Go 1.27 is used in the Docker image. Node.js 22+ is needed only for the
-Cloudflare Worker.
+Go 1.27 is used in the Docker image. Node.js 22+ runs both the browser and Worker tests.
 
 ```sh
 go test ./...
 go vet ./...
+npm --prefix web test
 go build ./...
 gofmt -l .
 go run ./cmd/interim

@@ -8,12 +8,13 @@ Thanks for considering a change. Keep pull requests focused and small.
 
 ## Requirements
 
-Go 1.27+, Node.js 22+ (worker only), and optionally Docker.
+Go 1.27+, Node.js 22+ (browser and Worker tests), and optionally Docker.
 
 ```sh
 go test ./...
 go vet ./...
 go build ./...
+npm --prefix web test
 ```
 
 Worker:
@@ -64,7 +65,7 @@ date.
   the interim repository's `docs/` directory. Say so when a change is not
   user-visible.
 - CI must be green before merge: the `test` job runs formatting, Go tests, vet,
-  and build; the `worker` job runs the Worker syntax check and unit tests. Do
+  and build; the `worker` job checks Worker syntax and tests both the Worker and UI. Do
   not merge with failing, pending, or skipped required checks.
 
 ## Related pages

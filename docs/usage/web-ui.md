@@ -12,12 +12,31 @@ the UI reports that and tells the user to try again.
 The home page does not show storage usage, reservations or file counts. It shows
 the retention rule, upload availability and a capacity warning when full.
 
+The warning clears when the next status check finds space. Other upload errors
+remain visible.
+
+**Cancel** stops queued and active transfers. Files already finalizing continue
+until the server responds.
+
+When you select several files, the uploader lists each empty or oversized file
+and continues with the eligible files.
+
+The file picker includes a limit hint. Screen readers can identify progress,
+Retry and Cancel by filename.
+
 ## Multipart uploads in the browser
+
+Canceling while the browser checks an interrupted upload prevents it from
+resuming when the check finishes.
 
 When multipart uploads are enabled and a file exceeds the configured threshold,
 the browser uploads parts concurrently, retries failed parts independently, and
 reports each ETag to interim. Failed tasks show a **Retry** button that queries
 the server for completed parts and continues; it does not recreate the upload.
+
+If the server finished an upload but the browser missed the response, retrying
+recovers the file link and restores the local delete action without sending
+parts again.
 
 Interrupted multipart sessions are stored in `localStorage` under
 `interim.multipart.v1` along with the upload token. Select the same file again
@@ -34,6 +53,8 @@ discarded.
 
 ## Browser history
 
+Deleting a file also removes its link from the current upload queue.
+
 Completed uploads are stored in `localStorage` under `interim.uploads.v1`,
 including the per-file delete token. Only that browser can see the list.
 File links and Open/Copy targets in that list are rebuilt from the file ID as
@@ -45,12 +66,21 @@ and the admin can delete it.
 
 ## Restricted upload mode
 
+After approval, the file picker uses the limit for that hash. A zero override
+removes the per-file cap. Storage and provider limits still apply.
+
 When `PUBLIC_UPLOADS_ENABLED=false`, the home page asks for an admin-issued
 user hash. It validates the hash with `GET /api/v1/keys/me`, requires
 `approved: true`, and stores it in `localStorage` under
 `interim.uploadHash.v1`. Future upload intents send it as a bearer token.
 Invalid, revoked, or unapproved hashes clear the saved value and reopen the
 prompt. The **Forget** button removes it from the browser.
+
+If a temporary error interrupts verification, uploads stay locked. Reload to
+retry with the saved hash.
+
+You can forget a saved hash while verification is pending. A late response
+cannot unlock uploads again.
 
 The hash is never put in a URL or log line. Anyone with access to that browser
 profile can read the stored value, so treat it like a password.
