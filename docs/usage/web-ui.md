@@ -45,6 +45,9 @@ and the admin can delete it.
 
 ## Restricted upload mode
 
+After approval, the file picker uses the limit for that hash. A zero override
+removes the per-file cap. Storage and provider limits still apply.
+
 When `PUBLIC_UPLOADS_ENABLED=false`, the home page asks for an admin-issued
 user hash. It validates the hash with `GET /api/v1/keys/me`, requires
 `approved: true`, and stores it in `localStorage` under
