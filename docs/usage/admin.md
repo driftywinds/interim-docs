@@ -23,6 +23,9 @@ requires the one-time `SETUP_TOKEN` (or `DATA_DIR/setup_token`).
 
 ## Per-hash limits
 
+An editable limit may appear as a byte count when a rounded label would change
+the value. Leave it unchanged to preserve the exact limit.
+
 Per-hash limits inherit the current instance `MAX_FILE_SIZE` and `RETENTION` by
 default. New self-service hashes and admin-created hashes with blank limit
 fields store that inheritance marker, so later instance changes apply to their
