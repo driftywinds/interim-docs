@@ -18,6 +18,9 @@ remain visible.
 **Cancel** stops queued and active transfers. Files already finalizing continue
 until the server responds.
 
+When you select several files, the uploader lists each empty or oversized file
+and continues with the eligible files.
+
 ## Multipart uploads in the browser
 
 Canceling while the browser checks an interrupted upload prevents it from
