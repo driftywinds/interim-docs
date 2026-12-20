@@ -47,6 +47,8 @@ discarded.
 
 ## Browser history
 
+Deleting a file also removes its link from the current upload queue.
+
 Completed uploads are stored in `localStorage` under `interim.uploads.v1`,
 including the per-file delete token. Only that browser can see the list.
 File links and Open/Copy targets in that list are rebuilt from the file ID as
