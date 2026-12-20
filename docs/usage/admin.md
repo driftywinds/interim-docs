@@ -21,6 +21,9 @@ requires the one-time `SETUP_TOKEN` (or `DATA_DIR/setup_token`).
 - Approve/unapprove uploads and revoke/restore authentication without exposing
   the raw hash.
 
+If a saved file search points past the last page, the file table shows the last
+available page of matching results.
+
 ## Per-hash limits
 
 An editable limit may appear as a byte count when a rounded label would change
