@@ -25,6 +25,10 @@ the browser uploads parts concurrently, retries failed parts independently, and
 reports each ETag to interim. Failed tasks show a **Retry** button that queries
 the server for completed parts and continues; it does not recreate the upload.
 
+If the server finished an upload but the browser missed the response, retrying
+recovers the file link and restores the local delete action without sending
+parts again.
+
 Interrupted multipart sessions are stored in `localStorage` under
 `interim.multipart.v1` along with the upload token. Select the same file again
 to resume from the recorded parts; the interrupted-upload list also offers
