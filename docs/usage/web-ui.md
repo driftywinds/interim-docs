@@ -12,6 +12,9 @@ the UI reports that and tells the user to try again.
 The home page does not show storage usage, reservations or file counts. It shows
 the retention rule, upload availability and a capacity warning when full.
 
+The warning clears when the next status check finds space. Other upload errors
+remain visible.
+
 ## Multipart uploads in the browser
 
 When multipart uploads are enabled and a file exceeds the configured threshold,
